@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Tipos de Usuario - Panadería La Rosita</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f7f9fc;
+      color: #333;
+    }
+
+    header {
+      background-color: rgb(151, 174, 218);
+      color: white;
+      padding: 25px 40px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    header h1 {
+      font-size: 28px;
+      font-weight: 600;
+    }
+
+    nav {
+      background-color: #ffffff;
+      display: flex;
+      justify-content: center;
+      padding: 15px 0;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      margin-bottom: 30px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #333;
+      font-weight: bold;
+      padding: 10px 18px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    nav ul li a:hover {
+      background-color: rgba(43, 63, 100, 0.877);
+      color: white;
+    }
+
+    section {
+      max-width: 1200px;
+      margin: 0 auto 50px;
+      padding: 30px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(151, 174, 218, 0.3);
+    }
+
+    section h2 {
+      font-size: 28px;
+      color: rgb(106, 134, 185);
+      margin-bottom: 25px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 30px;
+      justify-content: center;
+      background: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 6px 15px rgba(151, 174, 218, 0.2);
+    }
+
+    form h3 {
+      width: 100%;
+      text-align: center;
+      color: rgb(43, 63, 100);
+      margin-bottom: 20px;
+    }
+
+    form label {
+      font-weight: 500;
+    }
+
+    form input {
+      padding: 8px 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+      width: 200px;
+    }
+
+    form button {
+      background-color: rgb(151, 174, 218);
+      color: white;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.3s;
+    }
+
+    form button:hover {
+      background-color: rgba(43, 63, 100, 0.877);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      box-shadow: 0 4px 15px rgba(151,174,218,0.2);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 12px 15px;
+      text-align: center;
+    }
+
+    th {
+      background-color: rgb(151, 174, 218);
+      color: white;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f7f9fc;
+    }
+
+    tr:hover {
+      background-color: rgba(151, 174, 218, 0.2);
+    }
+
+    .actions a {
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 14px;
+      color: white;
+      margin: 0 2px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .actions .edit {
+      background-color: rgba(106, 134, 185, 0.8);
+    }
+
+    .actions .edit:hover {
+      background-color: rgba(43, 63, 100, 0.877);
+    }
+
+    .actions .delete {
+      background-color: rgba(220, 53, 69, 0.8);
+    }
+
+    .actions .delete:hover {
+      background-color: rgba(180, 30, 50, 0.9);
+    }
+
+    @media (max-width: 800px) {
+      form {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      form input {
+        width: 100%;
+      }
+
+      table {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Tipos de Usuario - Panadería La Rosita</h1>
+</header>
+
+<nav>
+  <ul>
+    <li><a th:href="@{/vista/inventario}"><i class="fa-solid fa-boxes-stacked"></i> Inventario</a></li>
+    <li><a th:href="@{/vista/productos}"><i class="fa-solid fa-bread-slice"></i> Productos</a></li>
+    <li><a th:href="@{/vista/finanzas}"><i class="fa-solid fa-coins"></i> Finanzas</a></li>
+    <li><a th:href="@{/vista/usuarios}"><i class="fa-solid fa-user-group"></i> Usuarios</a></li>
+    <li><a th:href="@{/vista/logout}"><i class="fa-solid fa-right-from-bracket"></i> Cerrar sesión</a></li>
+  </ul>
+</nav>
+
+<section>
+  <h2><i class="fa-solid fa-user-shield"></i> Tipos de Usuario</h2>
+
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre Tipo</th>
+        <th>Permisos</th>
+        
+      </tr>
+    </thead>
+    <tbody>
+      <tr th:each="tipo : ${listaTipos}">
+        <td th:text="${tipo.idTipoUsuario}"></td>
+        <td th:text="${tipo.nombreTipoUsuario}"></td>
+        <td th:text="${tipo.permisos}"></td>
+      
+        </td>
+      </tr>
+      <tr th:if="${#lists.isEmpty(listaTipos)}">
+        <td colspan="4">No hay tipos de usuario disponibles</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+</body>
+</html>

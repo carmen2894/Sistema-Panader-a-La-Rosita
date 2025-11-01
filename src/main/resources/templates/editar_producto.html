@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Producto - Panadería La Rosita</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f7f9fc;
+            margin: 0;
+            color: #333;
+        }
+
+        header {
+            background-color: rgb(151, 174, 218);
+            color: white;
+            padding: 25px 40px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        nav {
+            background-color: #ffffff;
+            display: flex;
+            justify-content: center;
+            padding: 15px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+            padding: 0;
+            margin: 0;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+            padding: 10px 18px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        nav ul li a:hover {
+            background-color: rgba(43, 63, 100, 0.877);
+            color: white;
+        }
+
+        section {
+            max-width: 600px;
+            margin: 0 auto 50px;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(151, 174, 218, 0.3);
+        }
+
+        section h2 {
+            text-align: center;
+            color: rgb(106, 134, 185);
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        label {
+            font-weight: 500;
+        }
+
+        input, select {
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        .botones {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        button {
+            background-color: rgb(151, 174, 218);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            justify-content: center;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: rgba(43, 63, 100, 0.877);
+        }
+
+        .back-link a {
+            text-decoration: none;
+            color: rgb(106, 134, 185);
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .back-link a:hover {
+            color: rgba(43, 63, 100, 0.877);
+        }
+
+        @media (max-width: 600px) {
+            section {
+                padding: 20px;
+            }
+            .botones {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Editar Producto</h1>
+</header>
+
+<nav>
+    <ul>
+        <li><a th:href="@{/vista/inventario}"><i class="fa-solid fa-boxes-stacked"></i> Inventario</a></li>
+        <li><a th:href="@{/vista/productos}" class="active"><i class="fa-solid fa-bread-slice"></i> Productos</a></li>
+        <li><a th:href="@{/vista/finanzas}"><i class="fa-solid fa-coins"></i> Finanzas</a></li>
+        <li><a th:href="@{/vista/usuarios}"><i class="fa-solid fa-user-group"></i> Usuarios</a></li>
+        <li><a th:href="@{/vista/logout}"><i class="fa-solid fa-right-from-bracket"></i> Cerrar sesión</a></li>
+    </ul>
+</nav>
+
+<section>
+    <h2><i class="fa-solid fa-pen-to-square"></i> Editar Registro de Producto</h2>
+
+    <form th:action="@{/producto/actualizar}" th:object="${producto}" method="post"
+          th:classappend="${session.usuario != null and session.usuario.tipoUsuario.nombreTipoUsuario == 'SOLO_LECTURA'} ? 'disabled' : ''">
+        <input type="hidden" th:field="*{idProducto}" />
+
+        <label for="nombre">Nombre:</label>
+        <input type="text" id="nombre" th:field="*{nombre}" placeholder="Nombre del producto" required />
+
+        <label for="tipo">Tipo:</label>
+        <input type="text" id="tipo" th:field="*{tipo}" placeholder="Dulce o Salado" required />
+
+        <label for="costoProduccion">Costo de Producción:</label>
+        <input type="number" id="costoProduccion" th:field="*{costoProduccion}" step="0.01" placeholder="0.00" required />
+
+        <label for="precioVenta">Precio de Venta:</label>
+        <input type="number" id="precioVenta" th:field="*{precioVenta}" step="0.01" placeholder="0.00" required />
+
+        
+        <label for="activo">Estado del Producto:</label>
+        <select id="activo" th:field="*{activo}">
+            <option th:value="true" th:text="'Activo'" th:selected="*{activo} == true"></option>
+            <option th:value="false" th:text="'Inactivo'" th:selected="*{activo} == false"></option>
+        </select>
+
+        <div class="botones">
+            <button type="submit"
+                    th:attr="disabled=${session.usuario != null and session.usuario.tipoUsuario.nombreTipoUsuario == 'SOLO_LECTURA'}">
+                <i class="fa-solid fa-floppy-disk"></i> Guardar Cambios
+            </button>
+            <div class="back-link">
+                <a th:href="@{/vista/productos}"><i class="fa-solid fa-arrow-left"></i> Cancelar</a>
+            </div>
+        </div>
+    </form>
+</section>
+
+</body>
+</html>

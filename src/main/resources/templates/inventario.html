@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Inventario - Panadería La Rosita</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f7f9fc; color: #333; margin: 0; }
+    header { background-color: rgb(151, 174, 218); color: white; padding: 25px 40px; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+    header h1 { font-size: 28px; font-weight: 600; }
+    nav { background-color: #ffffff; display: flex; justify-content: center; padding: 15px 0; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-bottom: 30px; }
+    nav ul { list-style: none; display: flex; gap: 25px; margin:0; padding:0; }
+    nav ul li a { text-decoration: none; color: #333; font-weight: bold; padding: 10px 18px; border-radius: 6px; display: flex; align-items: center; gap: 6px; transition: background-color 0.3s, color 0.3s; }
+    nav ul li a:hover { background-color: rgba(43, 63, 100, 0.877); color: white; }
+    section { max-width: 1200px; margin: 0 auto 50px; padding: 30px; background: white; border-radius: 12px; box-shadow: 0 8px 20px rgba(151, 174, 218, 0.3); }
+    section h2 { font-size: 28px; color: rgb(106, 134, 185); margin-bottom: 20px; display: flex; align-items: center; gap: 10px; justify-content: center; }
+    .alert { padding: 12px 18px; border-radius: 8px; margin-bottom: 20px; text-align: center; font-weight: 500; }
+    .alert-success { background-color: rgba(56, 142, 60, 0.15); color: #2e7d32; border:1px solid #81c784; }
+    .alert-error { background-color: rgba(244, 67, 54, 0.15); color:#c62828; border:1px solid #ef9a9a; }
+    form { display: flex; flex-wrap: wrap; gap: 15px; margin-bottom: 30px; justify-content: center; }
+    form label { font-weight: 500; margin-right: 5px; }
+    form input, form select { padding: 8px 12px; border:1px solid #ccc; border-radius:8px; font-size:14px; }
+    form button { background-color: rgb(151, 174, 218); color: white; border: none; padding: 10px 18px; border-radius: 8px; cursor: pointer; font-weight: bold; display: flex; align-items: center; gap: 6px; transition: background-color 0.3s; }
+    form button:hover { background-color: rgba(43, 63, 100, 0.877); }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; box-shadow: 0 4px 15px rgba(151,174,218,0.2); border-radius: 12px; overflow: hidden; }
+    th, td { padding: 12px 15px; text-align: center; }
+    th { background-color: rgb(151, 174, 218); color: white; }
+    tr:nth-child(even) { background-color: #f7f9fc; }
+    tr:hover { background-color: rgba(151, 174, 218, 0.2); }
+    .inactivo { opacity:0.6; background-color:#f0f0f0 !important; }
+    .actions a { text-decoration: none; padding: 6px 10px; border-radius: 6px; font-size: 14px; color: white; margin:0 2px; display: inline-flex; align-items: center; gap: 4px; }
+    .actions .edit { background-color: rgba(106,134,185,0.8); }
+    .actions .edit:hover { background-color: rgba(43,63,100,0.877); }
+    .actions .delete { background-color: rgba(220,53,69,0.8); }
+    .actions .delete:hover { background-color: rgba(180,30,50,0.9); }
+    @media(max-width:800px){ form{flex-direction:column;align-items:center;} table{font-size:14px;} }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Gestión de Inventario</h1>
+</header>
+
+<nav>
+  <ul>
+    <li><a th:href="@{/vista/inventario}"><i class="fa-solid fa-boxes-stacked"></i> Inventario</a></li>
+    <li><a th:href="@{/vista/productos}"><i class="fa-solid fa-bread-slice"></i> Productos</a></li>
+    <li><a th:href="@{/vista/finanzas}"><i class="fa-solid fa-coins"></i> Finanzas</a></li>
+    <li><a th:href="@{/vista/usuarios}"><i class="fa-solid fa-user-group"></i> Usuarios</a></li>
+    <li><a th:href="@{/vista/logout}"><i class="fa-solid fa-right-from-bracket"></i> Cerrar sesión</a></li>
+  </ul>
+</nav>
+
+<section>
+  <h2><i class="fa-solid fa-clipboard-list"></i> Inventario</h2>
+
+  
+  <div th:if="${mensaje}" class="alert alert-success" th:text="${mensaje}"></div>
+  <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+ 
+  <form th:if="${tipoUsuarioActual=='GERENTE' or tipoUsuarioActual=='COORDINADOR'}"
+        th:action="@{/vista/inventario/agregar}" th:object="${nuevoInventario}" method="post">
+
+    <div>
+      <label>Producto existente:</label>
+      <select name="productoSeleccionado">
+        <option value="">Selecciona un producto</option>
+        <option th:each="prod : ${listaProductos}" th:value="${prod.idProducto}" th:text="${prod.nombre}"></option>
+      </select>
+    </div>
+
+    <div>
+      <label>Nuevo producto:</label>
+      <input type="text" name="nuevoProducto" placeholder="Nombre del producto">
+    </div>
+
+    <div>
+      <label>Cantidad:</label>
+      <input type="number" th:field="*{cantProd}" min="1" required>
+    </div>
+
+    <div>
+      <label>Stock actual:</label>
+      <input type="number" th:field="*{stockActual}" min="0" required>
+    </div>
+
+    <div>
+      <label>Fecha:</label>
+      <input type="date" th:field="*{fecha}" required>
+    </div>
+
+    <div>
+      <label>Usuario:</label>
+      <select th:field="*{usuario.idUsuario}" required>
+        <option value="">Selecciona un usuario</option>
+        <option th:each="usu : ${listaUsuarios}" th:value="${usu.idUsuario}" th:text="${usu.nombre}"></option>
+      </select>
+    </div>
+
+    <button type="submit"><i class="fa-solid fa-plus"></i> Agregar</button>
+  </form>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Producto</th>
+        <th>Cantidad</th>
+        <th>Stock</th>
+        <th>Fecha</th>
+        <th>Usuario</th>
+        <th>Estado</th>
+        <th th:if="${tipoUsuarioActual=='GERENTE' or tipoUsuarioActual=='COORDINADOR'}">Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr th:each="item : ${listaInventario}" th:classappend="${!item.activo} ? 'inactivo'">
+        <td th:text="${item.idRegistro}"></td>
+        <td th:text="${item.producto.nombre}"></td>
+        <td th:text="${item.cantProd}"></td>
+        <td th:text="${item.stockActual}"></td>
+        <td th:text="${item.fecha != null} ? ${item.fecha.format(T(java.time.format.DateTimeFormatter).ofPattern('yyyy-MM-dd'))} : ''"></td>
+        <td th:text="${item.usuario.nombre}"></td>
+        <td th:text="${item.activo} ? 'Activo' : 'Inactivo'"></td>
+
+        <td class="actions" th:if="${tipoUsuarioActual=='GERENTE' or tipoUsuarioActual=='COORDINADOR'}">
+          <a th:href="@{/vista/inventario/editar/{id}(id=${item.idRegistro})}" class="edit">
+            <i class="fa-solid fa-pen-to-square"></i> Editar
+          </a>
+          <a th:href="@{/vista/inventario/eliminar/{id}(id=${item.idRegistro})}" class="delete"
+             onclick="return confirm('¿Deseas eliminar este registro?');">
+            <i class="fa-solid fa-trash"></i> Eliminar
+          </a>
+        </td>
+      </tr>
+      <tr th:if="${#lists.isEmpty(listaInventario)}">
+        <td colspan="8">No hay registros de inventario</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+</body>
+</html>

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Productos - Panadería La Rosita</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f7f9fc;
+            color: #333;
+            margin: 0;
+        }
+
+        header {
+            background-color: rgb(151, 174, 218);
+            color: white;
+            padding: 25px 40px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            background-color: #fff;
+            display: flex;
+            justify-content: center;
+            padding: 15px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+            padding: 0;
+            margin: 0;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+            padding: 10px 18px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        nav ul li a:hover {
+            background-color: rgba(43, 63, 100, 0.877);
+            color: white;
+        }
+
+        section {
+            max-width: 1100px;
+            margin: 0 auto 50px;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(151, 174, 218, 0.3);
+        }
+
+        section h2 {
+            color: rgb(106, 134, 185);
+            text-align: center;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 30px;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(151,174,218,0.2);
+            background-color: #f9fbff;
+        }
+
+        form label {
+            font-weight: 500;
+        }
+
+        form input {
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 14px;
+            width: 200px;
+        }
+
+        form button {
+            background-color: rgb(151, 174, 218);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: background-color 0.3s;
+        }
+
+        form button:hover {
+            background-color: rgba(43, 63, 100, 0.877);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(151,174,218,0.2);
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: center;
+        }
+
+        th {
+            background-color: rgb(151, 174, 218);
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f7f9fc;
+        }
+
+        tr:hover {
+            background-color: rgba(151, 174, 218, 0.1);
+        }
+
+        .actions a {
+            text-decoration: none;
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 14px;
+            color: white;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .actions .edit {
+            background-color: rgba(106, 134, 185, 0.8);
+        }
+
+        .actions .edit:hover {
+            background-color: rgba(43, 63, 100, 0.877);
+        }
+
+        .actions .delete {
+            background-color: rgba(220, 53, 69, 0.8);
+        }
+
+        .actions .delete:hover {
+            background-color: rgba(180, 30, 50, 0.9);
+        }
+
+        @media (max-width: 800px) {
+            form {
+                flex-direction: column;
+                align-items: center;
+            }
+            form input {
+                width: 100%;
+            }
+            table {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1>Gestión de Productos</h1>
+</header>
+
+<nav>
+    <ul>
+        <li><a th:href="@{/vista/inventario}"><i class="fa-solid fa-boxes-stacked"></i> Inventario</a></li>
+        <li><a th:href="@{/vista/productos}" class="active"><i class="fa-solid fa-bread-slice"></i> Productos</a></li>
+        <li><a th:href="@{/vista/finanzas}"><i class="fa-solid fa-coins"></i> Finanzas</a></li>
+        <li><a th:href="@{/vista/usuarios}"><i class="fa-solid fa-user-group"></i> Usuarios</a></li>
+        <li><a th:href="@{/vista/logout}"><i class="fa-solid fa-right-from-bracket"></i> Cerrar sesión</a></li>
+    </ul>
+</nav>
+
+<section>
+    <h2><i class="fa-solid fa-basket-shopping"></i> Lista de Productos</h2>
+
+    <!-- Formulario visible solo para usuarios que NO sean de solo lectura -->
+    <form th:if="${session.usuario != null and session.usuario.tipoUsuario.nombreTipoUsuario != 'SOLO_LECTURA'}"
+          th:action="@{/producto/agregar}" method="post" th:object="${nuevoProducto}">
+        <label>Nombre:</label>
+        <input type="text" th:field="*{nombre}" placeholder="Nombre" required>
+
+        <label>Tipo:</label>
+        <input type="text" th:field="*{tipo}" placeholder="Dulce o Salado" required>
+
+        <label>Costo de Producción:</label>
+        <input type="number" step="0.01" th:field="*{costoProduccion}" placeholder="0.00" required>
+
+        <label>Precio de Venta:</label>
+        <input type="number" step="0.01" th:field="*{precioVenta}" placeholder="0.00" required>
+
+        <button type="submit">
+            <i class="fa-solid fa-plus"></i> Agregar
+        </button>
+    </form>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Tipo</th>
+            <th>Costo Producción</th>
+            <th>Precio Venta</th>
+            <th th:if="${session.usuario != null and session.usuario.tipoUsuario.nombreTipoUsuario != 'SOLO_LECTURA'}">Acciones</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="item : ${listaProductos}">
+            <td th:text="${item.idProducto}"></td>
+            <td th:text="${item.nombre}"></td>
+            <td th:text="${item.tipo}"></td>
+            <td th:text="${item.costoProduccion}"></td>
+            <td th:text="${item.precioVenta}"></td>
+
+            <!-- Acciones visibles solo si el usuario NO es de solo lectura -->
+            <td class="actions"
+                th:if="${session.usuario != null and session.usuario.tipoUsuario.nombreTipoUsuario != 'SOLO_LECTURA'}">
+                <a th:href="@{'/producto/editar/' + ${item.idProducto}}" class="edit">
+                    <i class="fa-solid fa-pen-to-square"></i> Editar
+                </a>
+                <a th:href="@{'/producto/eliminar/' + ${item.idProducto}}" class="delete"
+                   onclick="return confirm('¿Seguro que deseas eliminar este producto?');">
+                    <i class="fa-solid fa-trash"></i> Eliminar
+                </a>
+            </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(listaProductos)}">
+            <td colspan="6">No hay productos activos registrados</td>
+        </tr>
+        </tbody>
+    </table>
+</section>
+</body>
+</html>

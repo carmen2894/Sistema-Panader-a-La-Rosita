@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Cerrar Sesión - Panadería La Rosita</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f7f9fc;
+            margin: 0;
+            color: #333;
+        }
+
+        header {
+            background-color: rgb(151, 174, 218);
+            color: white;
+            padding: 25px 40px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        section {
+            max-width: 500px;
+            margin: 100px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(151, 174, 218, 0.3);
+            text-align: center;
+        }
+
+        section h2 {
+            color: rgb(106, 134, 185);
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .buttons a, .buttons form button {
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            justify-content: center;
+            cursor: pointer;
+            border: none;
+            transition: background-color 0.3s;
+        }
+
+        .buttons a {
+            background-color: rgb(151, 174, 218);
+            color: white;
+        }
+
+        .buttons a:hover {
+            background-color: rgba(43, 63, 100, 0.877);
+            color: white;
+        }
+
+        .buttons form button {
+            background-color: #d9534f;
+            color: white;
+        }
+
+        .buttons form button:hover {
+            background-color: #c9302c;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1><i class="fa-solid fa-right-from-bracket"></i> Cerrar Sesión</h1>
+</header>
+
+<section>
+    <h2><i class="fa-solid fa-exclamation-triangle"></i> ¿Estás seguro que deseas cerrar sesión?</h2>
+    
+    <div class="buttons">
+        <!-- Volver al sistema -->
+        <a th:href="@{/usuarios/login}"><i class="fa-solid fa-arrow-left"></i> Cancelar</a>
+
+        <!-- Formulario para cerrar sesión -->
+        <form th:action="@{/vista/logout}" method="post">
+            <button type="submit"><i class="fa-solid fa-door-closed"></i> Cerrar Sesión</button>
+        </form>
+    </div>
+</section>
+</body>
+</html>
